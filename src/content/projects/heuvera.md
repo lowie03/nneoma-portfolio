@@ -8,7 +8,7 @@ year: 2026
 order: 1
 services: [Logo design, Brand identity, Stationery, Merchandise, Outdoor advertising]
 palette: ["#EE812A", "#1C1C1E", "#8A5A3C"]
-cover: ../../assests/projects/heuvera/cover.jpg
+cover: ../../assets/projects/heuvera/cover.jpg
 ---
 
 ## The brief

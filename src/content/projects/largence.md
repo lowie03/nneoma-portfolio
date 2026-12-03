@@ -8,7 +8,7 @@ year: 2026
 order: 2
 services: [Logo design, Brand identity, Stationery, App icon, Merchandise]
 palette: ["#1B2A4A", "#D9B45F", "#EFEAE0"]
-cover: ../../assests/projects/largence/cover.jpg
+cover: ../../assets/projects/largence/cover.jpg
 ---
 
 ## The brief

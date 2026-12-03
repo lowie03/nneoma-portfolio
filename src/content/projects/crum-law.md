@@ -8,7 +8,7 @@ year: 2026
 order: 6
 services: [Logo design, Wordmark, Brand colours]
 palette: ["#692848", "#EBB5C4"]
-cover: ../../assests/projects/crum-law/cover.png
+cover: ../../assets/projects/crum-law/cover.png
 ---
 
 ## The brief

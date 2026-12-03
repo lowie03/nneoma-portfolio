@@ -8,7 +8,7 @@ year: 2026
 order: 3
 services: [Logo design, Brand identity, App and web visuals, Merchandise, Outdoor advertising]
 palette: ["#E8924A", "#1A1A1A", "#F3EDE3"]
-cover: ../../assests/projects/qyka/cover.jpg
+cover: ../../assets/projects/qyka/cover.jpg
 ---
 
 ## The brief

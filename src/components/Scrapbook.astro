@@ -26,10 +26,10 @@ const items = await Promise.all(
   <div class="grid">
     {items.map((s) => (
       <figure data-cat={s.category}>
-        <button class="open" data-full={s.full} data-caption={`${s.client}: ${s.caption}`} aria-label={`Enlarge ${s.client} ${s.caption}`}>
-          <Image src={s.image} alt={`${s.client} ${s.caption}`} widths={[400, 700]} sizes="(max-width: 760px) 50vw, 360px" />
+        <button class="open" data-full={s.full} data-caption={s.client ? `${s.client}: ${s.caption}` : ''} aria-label="Enlarge design">
+          <Image src={s.image} alt={s.client ? `${s.client} ${s.caption}` : 'Design by Nneoma Anyanwu'} widths={[400, 700]} sizes="(max-width: 760px) 50vw, 360px" />
         </button>
-        <figcaption><b>{s.client}</b> {s.caption}</figcaption>
+        {s.client && <figcaption><b>{s.client}</b> {s.caption}</figcaption>}
       </figure>
     ))}
   </div>
@@ -59,7 +59,7 @@ const items = await Promise.all(
   document.querySelectorAll<HTMLButtonElement>('.scrapbook .open').forEach((btn) =>
     btn.addEventListener('click', () => {
       big.src = btn.dataset.full!;
-      big.alt = btn.dataset.caption!;
+      big.alt = btn.dataset.caption || 'Design by Nneoma Anyanwu';
       cap.textContent = btn.dataset.caption!;
       dialog.showModal();
     }),

@@ -8,7 +8,7 @@ year: 2026
 order: 5
 services: [Logo design, Brand identity, Menu design, Packaging, Signage]
 palette: ["#E2531F", "#0C0C0C", "#3F5A66"]
-cover: ../../assests/projects/just-food/cover.jpg
+cover: ../../assets/projects/just-food/cover.jpg
 ---
 
 ## The brief

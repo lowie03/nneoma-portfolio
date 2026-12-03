@@ -4,8 +4,8 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
-// Use whatever photo is in src/assests/about/ (if any). No photo = placeholder, not a crash.
-const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assests/about/*.{jpg,jpeg,png,webp}', { eager: true });
+// Use whatever photo is in src/assets/about/ (if any). No photo = placeholder, not a crash.
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/about/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = Object.values(photos)[0]?.default;
 ---
 <BaseLayout title="About: Nneoma Anyanwu">

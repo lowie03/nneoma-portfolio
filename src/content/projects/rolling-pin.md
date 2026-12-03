@@ -8,7 +8,7 @@ year: 2026
 order: 4
 services: [Logo design, Brand identity, Packaging, Cups and mugs, Merchandise]
 palette: ["#7A2E2A", "#F1EADB", "#B9B6AE"]
-cover: ../../assests/projects/rolling-pin/cover.jpg
+cover: ../../assets/projects/rolling-pin/cover.jpg
 ---
 
 ## The brief

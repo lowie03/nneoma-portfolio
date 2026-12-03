@@ -29,6 +29,9 @@ export const scrapbook: ScrapItem[] = Object.entries(files)
   .map(([path, mod]) => {
     const [folder, file] = path.split('/').slice(-2);        // "social-media", "zylag-welcome-november.jpg"
     const base = file.replace(/\.[^.]+$/, '').toLowerCase();  // "zylag-welcome-november"
+    // Unrenamed files (WhatsApp, camera names, no dashes) get no caption instead of a messy one
+    const unnamed = /^(whatsapp|img|image|screenshot|dsc|photo)\b/.test(base) || !base.includes('-') || base.includes(' ');
+    if (unnamed) return { image: mod.default, category: folder, client: '', caption: '' };
     const slug = Object.keys(CLIENTS).find((k) => base.startsWith(k + '-')) ?? base.split('-')[0];
     return {
       image: mod.default,
