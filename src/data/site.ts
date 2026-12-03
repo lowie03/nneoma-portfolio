@@ -20,7 +20,7 @@ export const site = {
     { label: 'Behance', href: 'https://www.behance.net/nneoma' },
   ],
 
-  clients: ['Nextar', 'Zylag', 'TEDxVeritasUni', 'KCShotIt', 'Bizkore', 'Largence'],
+  clients: ['Nextar', 'Zylag', 'TEDxVeritasUni', 'KCShotIt', 'Bizkore', 'Largence','oreset'],
   tools: ['Adobe Illustrator', 'Adobe Photoshop'],
 
   bio: [
