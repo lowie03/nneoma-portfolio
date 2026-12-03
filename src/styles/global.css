@@ -1,0 +1,60 @@
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/inter';
+
+:root {
+  /* Paper */
+  --paper: #f3efe8;
+  --paper-page: #f8f5f0;
+  --paper-edge: #e4ddd2;
+
+  /* Ink */
+  --ink: #1b1520;
+  --ink-soft: #6e6672;
+  --ink-faint: #a8a0a8;
+
+  /* Brand: Gemflux plum */
+  --plum: #22002d;      /* solid surfaces: buttons, ribbon, tags */
+  --plum-text: #68257e; /* italic accents: dark plum reads as black in text */
+
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+
+  --radius: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+em, .accent { font-family: var(--serif); font-style: italic; color: var(--plum-text); }
+
+.label {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+.tag {
+  display: inline-block; padding: 0.4rem 0.9rem; border: 1px solid var(--paper-edge);
+  border-radius: var(--radius); font-size: 0.85rem; background: var(--paper-page);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.1rem;
+  background: var(--plum); color: #fff; border-radius: var(--radius); font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Shared page layout (About, Services, Résumé, Contact) ---------- */
+.shell { width: min(1200px, 100%); margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+.page-top { display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--paper-edge); margin-bottom: 3rem; }
+.display { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; }
+.pill { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--plum); color: #fff; font-size: 0.72rem; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--paper-edge); }

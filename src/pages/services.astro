@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+---
+<BaseLayout title="Services: Nneoma Anyanwu">
+  <section class="shell">
+    <div class="page-top label"><span>Services</span><span>Pricing on request</span></div>
+
+    <div class="intro">
+      <h1 class="display">{words[site.services.length] ?? site.services.length} things, <em>done properly.</em></h1>
+      <p>Every project starts with a conversation about what you need, then a clear scope and timeline before any design begins.</p>
+    </div>
+
+    <ol class="list">
+      {site.services.map((s, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="serif">{s.title}</h2>
+          <p class="desc">{s.text}</p>
+          <ul>{s.includes.map((x) => <li>{x}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+
+    {site.testimonials.length > 0 && (
+      <div class="quotes">
+        {site.testimonials.map((t) => (
+          <blockquote>
+            <p class="serif">"{t.quote}"</p>
+            <cite class="label">{[t.name, t.company].filter(Boolean).join(', ')}</cite>
+          </blockquote>
+        ))}
+      </div>
+    )}
+
+    <div class="cta">
+      <p class="serif">Not sure which one you need?</p>
+      <a class="btn" href="/contact">Tell me about your project →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: end; margin-bottom: 4rem; }
+  .intro p { color: var(--ink-soft); line-height: 1.6; max-width: 40ch; }
+
+  .list { list-style: none; padding: 0; border-top: 1px solid var(--paper-edge); }
+  .list > li { display: grid; grid-template-columns: 60px 1fr 1.3fr 1fr; gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--paper-edge); align-items: start; }
+  .num { font-family: var(--serif); font-style: italic; color: var(--ink-faint); padding-top: 0.4rem; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; }
+  .desc { color: var(--ink-soft); line-height: 1.6; }
+  .list ul { list-style: none; padding: 0; font-size: 0.9rem; }
+  .list ul li::before { content: '— '; color: var(--plum-text); }
+  .list ul li + li { margin-top: 0.35rem; }
+
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 4rem; }
+  blockquote p { font-size: 1.5rem; line-height: 1.3; margin-bottom: 1rem; }
+
+  .cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 4rem; padding: 2rem; background: var(--paper-page); border-radius: 6px; }
+  .cta .serif { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; }
+    .list > li { grid-template-columns: 40px 1fr; }
+    .desc, .list ul { grid-column: 2; }
+  }
+</style>

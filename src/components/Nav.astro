@@ -1,0 +1,104 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '/work', label: 'Index' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/resume', label: 'Résumé' },
+];
+const current = Astro.url.pathname;
+---
+<header class="nav">
+  <a href="/" class="brand">
+    <strong>{site.shortName}</strong>
+    <span>{site.role}</span>
+  </a>
+
+  <nav aria-label="Main" class="desktop">
+    {links.map((l) => (
+      <a href={l.href} class:list={['label', { active: current.startsWith(l.href) }]}>{l.label}</a>
+    ))}
+  </nav>
+
+  <div class="right">
+    <span class="clock"><b data-clock>--:--</b> Abuja</span>
+    <a href="/contact" class="btn talk">Let's talk →</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu: full-screen "contents page" -->
+<div id="mobile-menu" class="mobile" hidden>
+  <p class="label">Contents</p>
+  <ol>
+    <li><a href="/" class="serif"><small>00</small>Cover</a></li>
+    {links.map((l, i) => <li><a href={l.href} class="serif"><small>{String(i + 1).padStart(2, '0')}</small>{l.label}</a></li>)}
+    <li><a href="/contact" class="serif"><small>05</small><em>Contact</em></a></li>
+  </ol>
+  <p class="label foot"><span data-clock>--:--</span> Abuja · {site.available}</p>
+</div>
+
+<script>
+  // Abuja clock (desktop + mobile menu)
+  const clocks = document.querySelectorAll('[data-clock]');
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
+  const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
+  tick();
+  setInterval(tick, 30_000);
+
+  // Mobile menu toggle
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';   // stop the page scrolling behind the menu
+  };
+  burger.addEventListener('click', () => setOpen(menu.hidden));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 30;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 1.25rem clamp(1rem, 4vw, 3rem);
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .brand { display: flex; flex-direction: column; line-height: 1.2; font-size: 0.9rem; }
+  .brand span { color: var(--ink-soft); font-size: 0.8rem; }
+  .desktop { display: flex; gap: 2rem; }
+  .desktop a:hover, .desktop a.active { color: var(--plum-text); }
+  .right { display: flex; align-items: center; gap: 1rem; justify-self: end; }
+  .clock { font-size: 0.85rem; color: var(--ink-soft); }
+  .clock b { color: var(--ink); font-weight: 600; }
+
+  .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--paper-edge); border-radius: 50%; background: var(--paper-page); cursor: pointer; position: relative; }
+  .burger span { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--ink); transition: transform 0.25s, top 0.25s; }
+  .burger span:first-child { top: 16px; }
+  .burger span:last-child { top: 24px; }
+  .burger[aria-expanded='true'] span:first-child { top: 20px; transform: rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { top: 20px; transform: rotate(-45deg); }
+
+  .mobile {
+    position: fixed; inset: 0; z-index: 20; padding: 6.5rem 1.5rem 2rem;
+    background: var(--paper-page); display: flex; flex-direction: column;
+  }
+  .mobile[hidden] { display: none; }
+  .mobile ol { list-style: none; padding: 0; margin-top: 1rem; }
+  .mobile li a { display: flex; align-items: baseline; gap: 1rem; font-size: 2.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--paper-edge); }
+  .mobile small { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-faint); width: 1.5rem; }
+  .mobile .foot { margin-top: auto; }
+
+  @media (max-width: 760px) {
+    .nav { grid-template-columns: 1fr auto; }
+    .desktop, .clock { display: none; }
+    .talk { display: none; }
+    .burger { display: block; }
+  }
+</style>

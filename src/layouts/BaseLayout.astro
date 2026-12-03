@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; footer?: boolean; }
+const {
+  title = 'Nneoma Anyanwu: Brand & Graphic Designer',
+  description = 'Brand identity and graphic design by Nneoma Emmanuella Anyanwu, Abuja.',
+  footer = true,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#22002d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <Nav />
+    <main><slot /></main>
+    {footer && <Footer />}
+  </body>
+</html>

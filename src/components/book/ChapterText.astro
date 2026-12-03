@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { project: CollectionEntry<'projects'>; n: number; folio: number; }
+const { project, n, folio } = Astro.props;
+const p = project.data;
+const pad = (x: number) => String(x).padStart(2, '0');
+---
+<div class="page-head label"><span>{pad(n)} · {p.title}</span><span>{p.year}</span></div>
+<span class="pill" style="margin-top:1.25rem">{p.category}</span>
+<h2 class="serif chapter-title">{p.tagline}</h2>
+<p class="muted">{p.summary}</p>
+
+<dl class="meta">
+  <div><dt>Client</dt><dd>{p.client}</dd></div>
+  <div><dt>Role</dt><dd>{p.role}</dd></div>
+  <div><dt>Deliverables</dt><dd>{p.services.length} pieces</dd></div>
+</dl>
+
+<div class="swatches" aria-label="Brand colours">
+  {p.palette.map((hex) => <span style={`background:${hex}`} title={hex}></span>)}
+</div>
+<a class="more" href={`/work/${project.id}`}>Read the case study →</a>
+<span class="folio">{pad(folio)}</span>

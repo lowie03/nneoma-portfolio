@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found: Nneoma Anyanwu" footer={false}>
+  <section class="shell lost">
+    <p class="label">Page 404</p>
+    <h1 class="display">This page was <em>torn out.</em></h1>
+    <p class="muted">The link may be old, or the page never existed.</p>
+    <div class="actions">
+      <a class="btn" href="/">Back to the cover →</a>
+      <a class="btn ghost" href="/work">See the work</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+  .muted { color: var(--ink-soft); }
+  .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+</style>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+const r = site.resume;
+---
+<BaseLayout title="Résumé: Nneoma Anyanwu">
+  <section class="shell">
+    <div class="page-top label no-print"><span>Résumé</span><span>Prints on A4</span></div>
+
+    <div class="top no-print">
+      <h1 class="display">The short <em>version.</em></h1>
+      <div class="actions">
+        <a class="btn" href={site.cv} download>Download PDF ↓</a>
+        <button class="btn ghost" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <!-- The "paper": looks like an A4 sheet on screen, IS the A4 sheet when printed -->
+    <article class="sheet">
+      <header>
+        <h2 class="serif name">{site.shortName.split(' ')[0]} <em>{site.shortName.split(' ').slice(1).join(' ')}</em></h2>
+        <div class="contact">
+          <span>{site.email}</span>
+          <span>{site.location}</span>
+          <span>{site.available}</span>
+        </div>
+      </header>
+
+      <section>
+        <h3 class="label">Profile</h3>
+        <p>{r.summary}</p>
+      </section>
+
+      <section>
+        <h3 class="label">Experience</h3>
+        <div>
+          {r.experience.map((e) => (
+            <div class="item">
+              <div class="row"><strong>{e.role}</strong><span>{e.period}</span></div>
+              <p class="org">{e.org}</p>
+              <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 class="label">Education</h3>
+        <div>
+          {r.education.map((e) => (
+            <div class="item">
+              <div class="row"><strong>{e.role}</strong><span>{e.period}</span></div>
+              <p class="org">{e.org}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 class="label">Skills</h3>
+        <p>{r.skills.join(' · ')}</p>
+      </section>
+
+      <section>
+        <h3 class="label">Tools</h3>
+        <p>{site.tools.join(' · ')}</p>
+      </section>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+  .actions { display: flex; gap: 0.6rem; }
+  button.btn { font: inherit; font-size: 0.85rem; cursor: pointer; }
+
+  .sheet {
+    width: min(210mm, 100%); margin: 0 auto; padding: clamp(1.5rem, 5vw, 18mm);
+    background: #fff; box-shadow: 0 30px 60px -30px rgb(34 0 45 / 0.25); border-radius: 2px;
+  }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem; border-bottom: 1px solid var(--paper-edge); }
+  .name { font-size: 2.4rem; line-height: 1; }
+  .contact { display: flex; flex-direction: column; text-align: right; font-size: 0.78rem; color: var(--ink-soft); }
+
+  .sheet section { display: grid; grid-template-columns: 110px 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--paper-edge); font-size: 0.9rem; line-height: 1.55; }
+  .sheet section:last-child { border-bottom: none; }
+  .item + .item { margin-top: 0.9rem; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; }
+  .row span, .org { color: var(--ink-soft); font-size: 0.82rem; }
+  .sheet ul { padding-left: 1rem; margin-top: 0.3rem; }
+
+  @media (max-width: 600px) {
+    .sheet section { grid-template-columns: 1fr; gap: 0.4rem; }
+    .contact { text-align: left; }
+  }
+
+  /* Print: only the sheet, nothing else */
+  @media print {
+    @page { size: A4; margin: 0; }
+    :global(.nav), :global(footer), .no-print { display: none !important; }
+    :global(html) { background: #fff; }
+    .shell { padding: 0; }
+    .sheet { width: 210mm; min-height: 297mm; box-shadow: none; padding: 18mm; }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { scrapbook, categories } from '../lib/scrapbook';
+
+// A large version of each image for the lightbox
+const items = await Promise.all(
+  scrapbook.map(async (s) => ({ ...s, full: (await getImage({ src: s.image, width: 1600 })).src })),
+);
+---
+<section id="scrapbook" class="scrapbook">
+  <div class="head">
+    <div>
+      <p class="label">Appendix · The scrapbook</p>
+      <h2 class="serif">Everything <em>in between.</em></h2>
+    </div>
+    <div class="filters" role="group" aria-label="Filter designs">
+      <button class="chip active" data-filter="all">All <span>{items.length}</span></button>
+      {categories.map((c) => (
+        <button class="chip" data-filter={c.slug}>
+          {c.label} <span>{items.filter((i) => i.category === c.slug).length}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid">
+    {items.map((s) => (
+      <figure data-cat={s.category}>
+        <button class="open" data-full={s.full} data-caption={`${s.client}: ${s.caption}`} aria-label={`Enlarge ${s.client} ${s.caption}`}>
+          <Image src={s.image} alt={`${s.client} ${s.caption}`} widths={[400, 700]} sizes="(max-width: 760px) 50vw, 360px" />
+        </button>
+        <figcaption><b>{s.client}</b> {s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <!-- Native <dialog>: handles Esc key, focus and the backdrop for us -->
+  <dialog class="lightbox">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <img alt="" />
+    <p class="label"></p>
+  </dialog>
+</section>
+
+<script>
+  // ── Filters ──
+  const chips = document.querySelectorAll<HTMLButtonElement>('.scrapbook .chip');
+  const figures = document.querySelectorAll<HTMLElement>('.scrapbook figure');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.classList.toggle('active', c === chip));
+    figures.forEach((fig) => (fig.hidden = f !== 'all' && fig.dataset.cat !== f));
+  }));
+
+  // ── Lightbox ──
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const big = dialog.querySelector('img')!;
+  const cap = dialog.querySelector('p')!;
+  document.querySelectorAll<HTMLButtonElement>('.scrapbook .open').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      big.src = btn.dataset.full!;
+      big.alt = btn.dataset.caption!;
+      cap.textContent = btn.dataset.caption!;
+      dialog.showModal();
+    }),
+  );
+  // Click outside the image closes it
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+
+<style>
+  .scrapbook { margin-top: 6rem; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin-top: 0.75rem; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0.45rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--paper-edge); background: var(--paper-page); color: var(--ink);
+  }
+  .chip span { color: var(--ink-faint); margin-left: 0.2rem; }
+  .chip.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+  .chip.active span { color: rgb(255 255 255 / 0.6); }
+
+  .grid { columns: 3 260px; column-gap: 1rem; }
+  figure { break-inside: avoid; margin-bottom: 1.25rem; }
+  figure[hidden] { display: none; }
+  .open { all: unset; cursor: zoom-in; display: block; border-radius: 4px; overflow: hidden; }
+  .open :global(img) { width: 100%; height: auto; transition: transform 0.4s ease; }
+  .open:hover :global(img), .open:focus-visible :global(img) { transform: scale(1.03); }
+  figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--ink-soft); }
+  figcaption b { color: var(--ink); font-weight: 500; }
+
+  .lightbox {
+    margin: auto; border: none; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh;
+    overflow: visible;
+  }
+  .lightbox::backdrop { background: rgb(20 4 26 / 0.88); }
+  .lightbox img { max-width: 100%; max-height: 82vh; width: auto; margin: 0 auto; border-radius: 4px; }
+  .lightbox p { color: rgb(255 255 255 / 0.75); text-align: center; margin-top: 0.75rem; }
+  .close {
+    position: fixed; top: 1.25rem; right: 1.25rem; width: 44px; height: 44px; border-radius: 50%;
+    border: none; cursor: pointer; background: #fff; color: var(--plum); font-size: 1rem;
+  }
+
+  @media (max-width: 760px) { .grid { columns: 2; column-gap: 0.6rem; } }
+</style>
