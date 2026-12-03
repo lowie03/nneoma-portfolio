@@ -8,10 +8,11 @@ const links = [
   { href: '/resume', label: 'Résumé' },
 ];
 const current = Astro.url.pathname;
+const [first, ...rest] = site.shortName.split(' ');
 ---
 <header class="nav">
   <a href="/" class="brand">
-    <strong>{site.shortName}</strong>
+    <strong class="signature wordmark">{first} <em>{rest.join(' ')}</em></strong>
     <span>{site.role}</span>
   </a>
 
@@ -71,7 +72,8 @@ const current = Astro.url.pathname;
     backdrop-filter: blur(8px);
   }
   .brand { display: flex; flex-direction: column; line-height: 1.2; font-size: 0.9rem; }
-  .brand span { color: var(--ink-soft); font-size: 0.8rem; }
+  .wordmark { font-size: 1.4rem; line-height: 1.05; white-space: nowrap; }
+  .brand span { color: var(--ink-soft); font-size: 0.8rem; margin-top: 0.2rem; }
   .desktop { display: flex; gap: 2rem; }
   .desktop a:hover, .desktop a.active { color: var(--plum-text); }
   .right { display: flex; align-items: center; gap: 1rem; justify-self: end; }
