@@ -1,6 +1,5 @@
-/* ---------- Scroll container: one screen of scrolling per spread ---------- */
 .reader { position: relative; height: calc(var(--spreads) * 100vh); }
-/* The nav sits above the reader; pull the reader up under it so the book is centred from the first scroll position */
+/* Pulls the reader up under the nav so the book is centred at the first scroll position. */
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .reader { margin-top: -76px; }
 }
@@ -9,17 +8,17 @@
   display: grid; place-items: center; padding: 80px clamp(1rem, 4vw, 3rem) 2rem;
 }
 
-/* ---------- The book ---------- */
 .book {
   position: relative;
   width: min(1100px, 100%, calc((100vh - 150px) * 1.55));
   aspect-ratio: 1.55;
-  perspective: 2600px;           /* how "deep" the 3D turn looks */
+  perspective: 2600px;
 }
 
 .page {
   position: absolute; top: 0; width: 50%; height: 100%;
   display: flex; flex-direction: column; overflow: hidden;
+  isolation: isolate;
   padding: clamp(1.25rem, 3vw, 2.75rem);
   background: var(--paper-page);
   box-shadow: 0 30px 50px -35px rgb(34 0 45 / 0.35);
@@ -27,7 +26,6 @@
 .page.left  { left: 0;   border-radius: 6px 0 0 6px; background: linear-gradient(to left,  #e7e0d5, var(--paper-page) 7%); }
 .page.right { right: 0;  border-radius: 0 6px 6px 0; background: linear-gradient(to right, #e7e0d5, var(--paper-page) 7%); }
 
-/* A leaf = one sheet of paper. Front is a right page, back is the next left page. */
 .leaf {
   position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
   transform-origin: left center;
@@ -38,7 +36,6 @@
 .leaf .page { left: 0; right: auto; width: 100%; backface-visibility: hidden; }
 .leaf .back { transform: rotateY(180deg); }
 
-/* Shadow sweeping across the paper while it turns (strongest mid-turn) */
 .leaf .page::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to right, rgb(34 0 45 / 0.18), transparent 60%);
@@ -50,7 +47,6 @@
   background: var(--plum); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }
 
-/* ---------- Shared page parts ---------- */
 .page-head { display: flex; justify-content: space-between; gap: 1rem; }
 .folio { position: absolute; bottom: 1rem; font-family: var(--serif); font-style: italic; color: var(--ink-faint); }
 .left .folio { left: 1.5rem; }
@@ -61,14 +57,12 @@
 }
 .muted { color: var(--ink-soft); line-height: 1.55; }
 
-/* Cover page */
 .status { margin-top: 1.25rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 0.5rem; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #3bb54a; }
 .hero { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1; margin-top: auto; }
 .intro { margin-top: 1.25rem; max-width: 36ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
 
-/* Contents page */
 .contents { list-style: none; padding: 0; margin: 1.25rem 0; }
 .contents a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.3rem 0; }
 .contents .serif { font-size: 1.15rem; }
@@ -76,7 +70,6 @@
 .leader { flex: 1; border-bottom: 1px dotted var(--ink-faint); }
 .pg { font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
 
-/* Chapter pages */
 .chapter-title { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; margin: 0.9rem 0 0.9rem; }
 .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; font-size: 0.8rem; }
 .meta dt { color: var(--ink-faint); margin-bottom: 0.2rem; }
@@ -90,12 +83,10 @@
 .page figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
 .page figcaption { margin: 0.6rem 0 1.5rem; font-size: 0.8rem; color: var(--ink-soft); }
 
-/* Closing spread */
 .closing-title { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.02; margin-top: auto; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 2rem; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--paper-edge); }
 
-/* ---------- Side rail ---------- */
 .rail {
   position: absolute; right: clamp(1rem, 2vw, 2rem); top: 50%; translate: 0 -50%; z-index: 5;
   display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem;
@@ -105,12 +96,11 @@
 .rail a.active::after { content: ' ——'; }
 @media (max-width: 1300px) { .rail { display: none; } }
 
-/* ---------- Phones + reduced motion: just stack the pages ---------- */
 @media (max-width: 760px), (prefers-reduced-motion: reduce) {
   .reader { height: auto !important; }
   .reader-sticky { position: static; height: auto; display: block; padding: 1rem; }
   .book { width: 100%; aspect-ratio: auto; display: flex; flex-direction: column; gap: 1rem; perspective: none; }
-  .leaf { display: contents; }          /* the leaf "box" disappears, its pages stay */
+  .leaf { display: contents; }
   .page, .leaf .page {
     position: relative; inset: auto; width: 100%; height: auto; min-height: 0; padding-bottom: 2.5rem;
     transform: none !important; border-radius: 6px; background: var(--paper-page);

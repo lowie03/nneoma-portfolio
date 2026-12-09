@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getGallery } from '../../lib/gallery';
 
-// Build one page per project at build time
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
   return projects.map((project, i) => ({
@@ -79,7 +78,6 @@ const pad = (x: number) => String(x).padStart(2, '0');
 </BaseLayout>
 
 <script>
-  // Click a swatch to copy its hex code
   document.querySelectorAll<HTMLButtonElement>('.swatch').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const hex = btn.dataset.hex!;
@@ -119,7 +117,6 @@ const pad = (x: number) => String(x).padStart(2, '0');
   .swatch:hover .chip, .swatch:focus-visible .chip { transform: translateY(-4px); }
   .hex { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink-soft); }
 
-  /* Masonry with plain CSS columns: no library needed */
   .gallery { columns: 2 340px; column-gap: 1rem; margin-top: 3rem; }
   .gallery :global(img) { width: 100%; height: auto; margin-bottom: 1rem; border-radius: 4px; break-inside: avoid; }
 

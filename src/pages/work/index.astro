@@ -9,7 +9,6 @@ const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((p) => {
     const gallery = getGallery(p.id);
-    // First 3 gallery images; if a project has fewer, the cover fills the gap
     const preview = [...gallery, p.data.cover].slice(0, 3);
     return { ...p, gallery, preview };
   });
@@ -34,7 +33,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <span class="arrow" aria-hidden="true">→</span>
           </a>
 
-          <!-- 3 images + "See all" tile. Swipes on phones, sits in a row on desktop -->
           <div class="strip" aria-label={`${p.data.title} preview`}>
             {p.preview.map((img, k) => (
               <a href={`/work/${p.id}`} class="shot">
@@ -53,7 +51,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <Scrapbook />
   </section>
 
-  <!-- Floating cover that follows the cursor (desktop with a mouse only) -->
   <div class="float" aria-hidden="true">
     {projects.map((p, i) => (
       <Image src={p.data.cover} alt="" widths={[420]} sizes="320px" data-float={i} />
@@ -62,13 +59,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </BaseLayout>
 
 <script>
-  // Only on devices with a real mouse; phones have nothing to hover
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const float = document.querySelector<HTMLElement>('.float')!;
     const imgs = [...float.querySelectorAll<HTMLElement>('[data-float]')];
     let x = 0, y = 0, cx = 0, cy = 0;
 
-    // "lerp": move a fraction of the way each frame, so the image trails smoothly behind the cursor
     const loop = () => {
       cx += (x - cx) * 0.15;
       cy += (y - cy) * 0.15;
@@ -110,7 +105,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .year { color: var(--ink-soft); font-size: 0.85rem; }
   .arrow { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--paper-edge); border-radius: 50%; }
 
-  /* Strip: a grid on desktop, a swipeable row on phones (scroll-snap, no library) */
   .strip {
     display: grid; grid-template-columns: repeat(3, 1fr) 0.6fr; gap: 0.75rem;
     margin-left: calc(50px + 1rem);
@@ -126,7 +120,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .more:hover { background: var(--plum); color: #fff; }
   .more:hover .label { color: rgb(255 255 255 / 0.7); }
 
-  /* Floating hover preview */
   .float {
     position: fixed; left: 0; top: 0; z-index: 25; width: 320px; pointer-events: none;
     opacity: 0; transition: opacity 0.25s;
@@ -140,7 +133,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .pill, .year { display: none; }
     .strip {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: 0;
-      scrollbar-width: none; margin-right: calc(-1 * clamp(1rem, 4vw, 3rem));  /* bleed to the screen edge */
+      scrollbar-width: none; margin-right: calc(-1 * clamp(1rem, 4vw, 3rem));
     }
     .strip::-webkit-scrollbar { display: none; }
     .shot { flex: 0 0 75%; scroll-snap-align: start; }

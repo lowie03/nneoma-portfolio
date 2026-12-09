@@ -7,7 +7,6 @@ import { scrapbook } from '../../lib/scrapbook';
 interface Props { brandCount: number; }
 const { brandCount } = Astro.props;
 
-// Real numbers only, all counted from her actual content
 const stats = [
   { n: brandCount, label: 'Brand identities' },
   { n: scrapbook.length, label: 'Social & print designs' },
@@ -22,8 +21,6 @@ const services = [
 ];
 ---
 <article class="page left cover">
-  <!-- Layer 1: studio backdrop · Layer 2: her photo (right half, always sharp)
-       Layer 3: frosted glass panel (left half, behind the text) · Layer 4: text -->
   <div class="backdrop" aria-hidden="true"></div>
   <div class="photo">
     <Image src={portrait} alt={`${site.name}, brand and graphic designer`}
@@ -36,13 +33,11 @@ const services = [
     <span class="motto">Design. Create. Inspire.</span>
   </header>
 
-  <!-- Above her head, top right -->
   <div class="badge">
     <p class="status"><span class="dot"></span>{site.available}</p>
     <p class="role">Brand &amp; graphic designer · Abuja</p>
   </div>
 
-  <!-- Everything else lives on the glass -->
   <div class="panel">
     <h1 class="hi">Hi, I'm<br />Nneoma</h1>
     <span class="rule"></span>
@@ -81,8 +76,7 @@ const services = [
 </article>
 
 <style>
-  /* The page is a "container": 1cqw = 1% of the page width,
-     so the whole cover scales as one picture at any screen size. */
+  /* Container: 1cqw = 1% of the page width, so the cover scales as one picture. */
   .cover {
     container-type: inline-size;
     padding: 0;
@@ -92,27 +86,23 @@ const services = [
 
   .backdrop {
     position: absolute; inset: 0;
-    /* Light mauve-grey glow behind HER (now on the right), fading to Gemflux plum */
     background:
       radial-gradient(ellipse 55% 50% at 66% 50%, #b9aeb9 0%, #8a7e8d 45%, transparent 80%),
       linear-gradient(180deg, #5d5262 0%, #3a2e3f 60%, #22002d 100%);
   }
 
-  /* The source file is 864x1152 with her small in the lower middle and transparent space around her.
-     .photo is a window onto just her (x 285-627, y 423-1152 of the file, ~0.47 wide:tall) and the
-     image inside is scaled and shifted so only that window shows. Size the window, not the file. */
+  /* .photo is a crop window onto the subject inside the 864x1152 file (x 285-627, y 423-1152). */
   .photo {
-    position: absolute; bottom: 0; left: 73.5%; translate: -50% 0;   /* centre of the right pane (47%-100%) */
+    position: absolute; bottom: 0; left: 73.5%; translate: -50% 0;
     height: 80%; aspect-ratio: 342 / 729; overflow: hidden;
     filter: drop-shadow(0 20px 30px rgb(20 0 26 / 0.35));
   }
   .photo :global(img) {
     position: absolute; max-width: none;
-    width: 252.6%; height: 158%;      /* 864/342 and 1152/729 of the window */
-    left: -83.3%; top: -58%;          /* 285/342 and 423/729 */
+    width: 252.6%; height: 158%;
+    left: -83.3%; top: -58%;
   }
 
-  /* Frosted glass on the LEFT. Only the back of her scarf and her shoulder pass under its edge */
   .glass {
     position: absolute; top: 0; bottom: 0; left: 0; width: 47%;
     backdrop-filter: blur(1.6cqw) saturate(1.1);
@@ -129,13 +119,11 @@ const services = [
     font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.8);
   }
 
-  /* Top right, above her head */
   .badge { top: 11cqw; right: 6cqw; text-align: right; }
   .status { display: inline-flex; align-items: center; gap: 1.5cqw; font-size: max(0.65rem, 2.1cqw); color: rgb(255 255 255 / 0.9); }
   .dot { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 0 0.8cqw rgb(95 211 111 / 0.2); }
   .role { margin-top: 1cqw; font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
 
-  /* The glass panel column */
   .panel { top: 14cqw; left: 6cqw; width: 36cqw; }
   .hi { font-family: var(--sans); font-weight: 800; font-size: 6.4cqw; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; }
   .rule { display: block; width: 7cqw; height: 2px; background: #fff; margin: 2.8cqw 0; }
@@ -155,21 +143,19 @@ const services = [
   }
   .tile svg { width: 52%; fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Big title across the bottom */
   .title { left: 0; right: 0; bottom: 6cqw; text-align: center; }
   .big {
     display: block; font-family: var(--sans); font-weight: 900; font-size: 16cqw; line-height: 0.85;
     letter-spacing: 0.04em; text-shadow: 0 1cqw 3cqw rgb(20 0 26 / 0.35);
   }
   .tagline { display: block; font-family: var(--serif); font-size: max(1.15rem, 5.4cqw); margin-top: 1.5cqw; }
-  .tagline em { color: #e2c9ec; }     /* light plum: dark plum disappears on a dark page */
+  .tagline em { color: #e2c9ec; }
 
   .folio { color: rgb(255 255 255 / 0.5); z-index: 2; }
 
-  /* Phones: taller page so the minimum text sizes still fit */
   @media (max-width: 760px), (prefers-reduced-motion: reduce) {
     .cover { aspect-ratio: 0.6; min-height: 0 !important; padding: 0 !important; }
-    .photo { height: 62%; left: 76%; }   /* centre of the right pane (52%-100%) */
+    .photo { height: 62%; left: 76%; }
     .glass { width: 52%; }
     .panel { width: 42cqw; }
     .hi { font-size: 7.5cqw; }

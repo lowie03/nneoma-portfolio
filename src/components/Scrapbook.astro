@@ -2,7 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import { scrapbook, categories } from '../lib/scrapbook';
 
-// A large version of each image for the lightbox
 const items = await Promise.all(
   scrapbook.map(async (s) => ({ ...s, full: (await getImage({ src: s.image, width: 1600 })).src })),
 );
@@ -34,7 +33,6 @@ const items = await Promise.all(
     ))}
   </div>
 
-  <!-- Native <dialog>: handles Esc key, focus and the backdrop for us -->
   <dialog class="lightbox">
     <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
     <img alt="" />
@@ -43,7 +41,6 @@ const items = await Promise.all(
 </section>
 
 <script>
-  // ── Filters ──
   const chips = document.querySelectorAll<HTMLButtonElement>('.scrapbook .chip');
   const figures = document.querySelectorAll<HTMLElement>('.scrapbook figure');
   chips.forEach((chip) => chip.addEventListener('click', () => {
@@ -52,7 +49,6 @@ const items = await Promise.all(
     figures.forEach((fig) => (fig.hidden = f !== 'all' && fig.dataset.cat !== f));
   }));
 
-  // ── Lightbox ──
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
   const big = dialog.querySelector('img')!;
   const cap = dialog.querySelector('p')!;
@@ -64,7 +60,6 @@ const items = await Promise.all(
       dialog.showModal();
     }),
   );
-  // Click outside the image closes it
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 </script>
 

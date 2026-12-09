@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { scrapbook, categories } from '../../lib/scrapbook';
+interface Props { folio: number; }
+const { folio } = Astro.props;
+
+const byCat = categories.map((c) => scrapbook.filter((s) => s.category === c.slug));
+const picks: typeof scrapbook = [];
+for (let i = 0; picks.length < 5 && i < 10; i++) {
+  for (const list of byCat) if (list[i] && picks.length < 5) picks.push(list[i]);
+}
+---
+<div class="page-head label"><span>The Scrapbook</span><span>Appendix · {scrapbook.length} designs</span></div>
+
+<a class="collage" href="/work#scrapbook" aria-label="Open the scrapbook">
+  {picks.map((s, i) => (
+    <figure class={`print p${i}`}>
+      <Image src={s.image} alt={s.client ? `${s.client} ${s.caption}` : 'Design by Nneoma Anyanwu'} widths={[240, 400]} sizes="160px" />
+    </figure>
+  ))}
+</a>
+
+<h2 class="serif chapter-title">Everything <em>in between.</em></h2>
+<p class="muted">Social media campaigns, flyers, event designs and launch posts for Nextar, Zylag, TEDxVeritasUni and more.</p>
+<a class="more" href="/work#scrapbook">Open the scrapbook →</a>
+<span class="folio">{String(folio).padStart(2, '0')}</span>
+
+<style>
+  .collage { position: relative; display: block; flex: 1; min-height: 0; margin: 1.25rem 0 0.5rem; }
+
+  .print {
+    position: absolute; width: 34%; aspect-ratio: 4 / 5;
+    padding: 0.35rem 0.35rem 1.1rem; background: #fff;
+    box-shadow: 0 10px 24px -10px rgb(34 0 45 / 0.35), 0 1px 2px rgb(0 0 0 / 0.08);
+    transition: transform 0.35s ease, z-index 0s;
+  }
+  .print :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .print::before {
+    content: ''; position: absolute; top: -0.5rem; left: 50%; width: 38%; height: 1rem; translate: -50% 0;
+    background: rgb(226 201 236 / 0.75); rotate: -3deg;
+  }
+
+  .p0 { left: 2%;  top: 6%;  rotate: -7deg; z-index: 1; }
+  .p1 { left: 33%; top: 0%;  rotate: 4deg;  z-index: 3; }
+  .p2 { left: 63%; top: 8%;  rotate: -3deg; z-index: 2; }
+  .p3 { left: 14%; top: 42%; rotate: 5deg;  z-index: 4; }
+  .p4 { left: 50%; top: 46%; rotate: -5deg; z-index: 5; }
+
+  .collage:hover .print { rotate: 0deg; }
+  .print:hover { transform: scale(1.06); z-index: 10; }
+
+  .chapter-title { margin-top: 0.5rem; }
+
+  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+    .collage { flex: none; aspect-ratio: 1.05; }
+  }
+</style>

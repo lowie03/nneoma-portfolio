@@ -1,0 +1,52 @@
+---
+import { site } from '../../data/site';
+interface Props { folio: number; }
+const { folio } = Astro.props;
+
+// TODO: confirm these steps with Nneoma, they describe how she works
+const steps = [
+  { title: 'Tell me about it', text: 'A few lines about your brand, launch or campaign.' },
+  { title: 'Scope & timeline', text: 'A clear plan and timeline before any design starts.' },
+  { title: 'Design & deliver', text: 'Concepts, refinements, then final files ready to use.' },
+];
+---
+<div class="page-head label"><span>The end, for now</span><span>Abuja</span></div>
+
+<ol class="steps">
+  {steps.map((s, i) => (
+    <li>
+      <span class="n">{String(i + 1).padStart(2, '0')}</span>
+      <div><strong>{s.title}</strong><span>{s.text}</span></div>
+    </li>
+  ))}
+</ol>
+
+<h2 class="serif closing-title">Let's design the next <em>chapter.</em></h2>
+<p class="muted intro">Have a brand, a launch or a campaign in mind? Tell me about it and I'll reply within a day or two.</p>
+
+<div class="actions">
+  <a class="btn" href="/contact">Start a project →</a>
+  <a class="btn ghost" href={site.cv} download>Download CV ↓</a>
+</div>
+
+<p class="reach">
+  <a href={`mailto:${site.email}`}>{site.email}</a>
+  {site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a>)}
+</p>
+
+<span class="folio">{String(folio).padStart(2, '0')}</span>
+
+<style>
+  .steps { list-style: none; padding: 0; margin: 1.75rem 0 0; border-top: 1px solid var(--paper-edge); }
+  .steps li { display: flex; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--paper-edge); }
+  .n { font-family: var(--serif); font-style: italic; color: var(--plum-text); font-size: 1.1rem; line-height: 1.2; min-width: 1.6rem; }
+  .steps div { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.85rem; }
+  .steps strong { font-weight: 500; }
+  .steps span { color: var(--ink-soft); }
+
+  .closing-title { margin-top: auto; }
+  .actions { margin-bottom: 1.25rem !important; }
+
+  .reach { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 1.75rem; }
+  .reach a:hover { color: var(--plum-text); }
+</style>

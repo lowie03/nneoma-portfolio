@@ -76,9 +76,9 @@ const types = ['Brand identity', 'Social media', 'Print & events', 'Full-time ro
   const button = form.querySelector<HTMLButtonElement>('.send')!;
 
   form.addEventListener('submit', async (e) => {
-    e.preventDefault();                       // stop the normal page reload
+    e.preventDefault();
 
-    if (!form.checkValidity()) {              // use the browser's built-in validation
+    if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
@@ -128,7 +128,7 @@ const types = ['Brand identity', 'Social media', 'Print & events', 'Full-time ro
   legend { margin-bottom: 0.75rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip { flex-direction: row; cursor: pointer; }
-  .chip input { position: absolute; opacity: 0; pointer-events: none; }   /* hide the dot, keep it accessible */
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip span { padding: 0.45rem 0.9rem; border: 1px solid var(--paper-edge); border-radius: 999px; background: var(--paper-page); font-size: 0.85rem; }
   .chip input:checked + span { background: var(--plum); color: #fff; border-color: var(--plum); }
   .chip input:focus-visible + span { outline: 2px solid var(--plum-text); outline-offset: 2px; }

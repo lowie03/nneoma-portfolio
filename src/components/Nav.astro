@@ -31,7 +31,6 @@ const [first, ...rest] = site.shortName.split(' ');
   </div>
 </header>
 
-<!-- Mobile menu: full-screen "contents page" -->
 <div id="mobile-menu" class="mobile" hidden>
   <p class="label">Contents</p>
   <ol>
@@ -43,21 +42,19 @@ const [first, ...rest] = site.shortName.split(' ');
 </div>
 
 <script>
-  // Abuja clock (desktop + mobile menu)
   const clocks = document.querySelectorAll('[data-clock]');
   const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos' });
   const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
   tick();
   setInterval(tick, 30_000);
 
-  // Mobile menu toggle
   const burger = document.querySelector<HTMLButtonElement>('.burger')!;
   const menu = document.getElementById('mobile-menu')!;
   const setOpen = (open: boolean) => {
     menu.hidden = !open;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.style.overflow = open ? 'hidden' : '';   // stop the page scrolling behind the menu
+    document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => setOpen(menu.hidden));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });

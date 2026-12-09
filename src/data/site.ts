@@ -1,7 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-// Everything Nneoma might want to change lives here.
-// Edit this file, not the pages.
-// ─────────────────────────────────────────────────────────────
 
 export const site = {
   name: 'Nneoma Emmanuella Anyanwu',
@@ -10,8 +6,8 @@ export const site = {
   location: 'Abuja, Nigeria',
   available: 'Available for freelance & full-time',
 
-  email: 'Gemmella005@gmail.com',                 // TODO: her real email
-  web3formsKey: '3fa323f1-5f7b-4162-98a1-05cd256ee841',  // TODO: from web3forms.com (free)
+  email: 'Gemmella005@gmail.com',
+  web3formsKey: '3fa323f1-5f7b-4162-98a1-05cd256ee841',
   cv: '/cv/nneoma-anyanwu-cv.pdf',
 
   socials: [
@@ -20,7 +16,7 @@ export const site = {
     { label: 'Behance', href: 'https://www.behance.net/nneoma' },
   ],
 
-  clients: ['Nextar', 'Zylag', 'TEDxVeritasUni', 'KCShotIt', 'Bizkore', 'Largence','oreset'],
+  clients: ['Nextar', 'Zylag', 'TEDxVeritasUni', 'KCShotIt', 'Bizkore', 'Largence','Oreset'],
   tools: ['Adobe Illustrator', 'Adobe Photoshop'],
 
   bio: [

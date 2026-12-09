@@ -8,12 +8,12 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       client: z.string(),
-      tagline: z.string(),                     // short headline for the chapter
-      summary: z.string(),                     // 2–3 sentences shown in the book
-      category: z.string(),                    // e.g. "Brand identity"
+      tagline: z.string(),
+      summary: z.string(),
+      category: z.string(),
       role: z.string().default('Brand designer'),
       year: z.number(),
-      order: z.number(),                       // chapter number
+      order: z.number(),
       services: z.array(z.string()),
       palette: z.array(z.string()).default([]),
       cover: image(),

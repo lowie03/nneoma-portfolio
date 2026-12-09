@@ -4,12 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ChapterText from '../components/book/ChapterText.astro';
 import ChapterImage from '../components/book/ChapterImage.astro';
 import CoverPage from '../components/book/CoverPage.astro';
+import ClosingPage from '../components/book/ClosingPage.astro';
+import ScrapbookPage from '../components/book/ScrapbookPage.astro';
 import '../styles/book.css';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const N = projects.length;
-const spreads = N + 2;         // cover + one per project + closing
-const leaves = spreads - 1;    // sheets of paper that turn
+const spreads = N + 2;
+const leaves = spreads - 1;
 const pad = (n: number) => String(n).padStart(2, '0');
 // Spread s has folios: left = 2 + 2s, right = 3 + 2s
 ---
@@ -18,13 +20,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="reader-sticky">
       <div class="book">
 
-        <!-- Spread 0, left: the cover (never turns) -->
         <CoverPage brandCount={N} />
 
-        <!-- The turning sheets -->
         {Array.from({ length: leaves }, (_, k) => (
           <div class="leaf" data-leaf={k}>
-            {/* FRONT = right page of spread k */}
             <article class="page right front">
               {k === 0 ? (
                 <>
@@ -48,33 +47,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
               )}
             </article>
 
-            {/* BACK = left page of spread k + 1 */}
             <article class="page left back">
               {k + 1 <= N ? (
                 <ChapterText project={projects[k]} n={k + 1} folio={2 + 2 * (k + 1)} />
               ) : (
-                <>
-                  <div class="page-head label"><span>The end, for now</span><span>Abuja</span></div>
-                  <h2 class="serif closing-title">Let's design the next <em>chapter.</em></h2>
-                  <p class="muted intro">Have a brand, a launch or a campaign in mind? Tell me about it and I'll reply within a day or two.</p>
-                  <div class="actions">
-                    <a class="btn" href="/contact">Start a project →</a>
-                    <a class="btn ghost" href="/cv/nneoma-anyanwu-cv.pdf" download>Download CV ↓</a>
-                  </div>
-                  <span class="folio">{pad(2 + 2 * spreads - 2)}</span>
-                </>
+                <ClosingPage folio={2 * spreads} />
               )}
             </article>
           </div>
         ))}
 
-        <!-- Last right page: sits under every sheet -->
         <article class="page right">
-          <div class="page-head label"><span>The Scrapbook</span><span>Appendix</span></div>
-          <h2 class="serif chapter-title" style="margin-top:auto">Everything <em>in between.</em></h2>
-          <p class="muted">Social media campaigns, flyers, event designs and launch posts for Nextar, Zylag, TEDxVeritasUni and more.</p>
-          <a class="more" href="/work#scrapbook">Open the scrapbook →</a>
-          <span class="folio">{pad(3 + 2 * (spreads - 1))}</span>
+          <ScrapbookPage folio={3 + 2 * (spreads - 1)} />
         </article>
 
         <span class="ribbon" aria-hidden="true"></span>
@@ -98,7 +82,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
   const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
-  // How far down the reader we are, measured in "leaves" (0 → leaves.length)
   function progress() {
     const scrollable = reader.offsetHeight - innerHeight;
     return clamp(-reader.getBoundingClientRect().top / scrollable) * leaves.length;
@@ -109,7 +92,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const p = progress();
 
     leaves.forEach((leaf, k) => {
-      // Each leaf turns in the middle half of its scroll slot, so pages "rest" between turns
       const turn = ease(clamp((p - k - 0.25) / 0.5));
       leaf.style.setProperty('--turn', turn.toFixed(4));
       // Unturned sheets: earlier on top. Turned sheets: later on top.
@@ -120,7 +102,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     railLinks.forEach((a) => a.classList.toggle('active', Number(a.dataset.goto) === current));
   }
 
-  // requestAnimationFrame: update at most once per screen refresh, keeps scrolling smooth
   let ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return;
@@ -130,7 +111,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   addEventListener('resize', render);
   render();
 
-  // Rail links scroll to the spread instead of leaving the page
   railLinks.forEach((a) => a.addEventListener('click', (e) => {
     if (!flipMode.matches) return;
     e.preventDefault();

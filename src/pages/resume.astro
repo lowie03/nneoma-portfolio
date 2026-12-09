@@ -15,7 +15,6 @@ const r = site.resume;
       </div>
     </div>
 
-    <!-- The "paper": looks like an A4 sheet on screen, IS the A4 sheet when printed -->
     <article class="sheet">
       <header>
         <h2 class="serif signature name">{site.shortName.split(' ')[0]} <em>{site.shortName.split(' ').slice(1).join(' ')}</em></h2>
@@ -94,7 +93,6 @@ const r = site.resume;
     .contact { text-align: left; }
   }
 
-  /* Print: only the sheet, nothing else */
   @media print {
     @page { size: A4; margin: 0; }
     :global(.nav), :global(footer), .no-print { display: none !important; }
