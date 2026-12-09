@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChapterText from '../components/book/ChapterText.astro';
 import ChapterImage from '../components/book/ChapterImage.astro';
+import CoverPage from '../components/book/CoverPage.astro';
 import '../styles/book.css';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -18,20 +19,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="book">
 
         <!-- Spread 0, left: the cover (never turns) -->
-        <article class="page left">
-          <div class="page-head label"><span>Gemflux Creatives</span><span>Abuja</span></div>
-          <p class="status"><span class="dot"></span> Available for freelance &amp; full-time</p>
-          <h1 class="serif hero">Brands worth <em>turning the page</em> for.</h1>
-          <p class="muted intro">
-            Nneoma Anyanwu, brand &amp; graphic designer. {N} brand stories,
-            plus a scrapbook of everything in between.
-          </p>
-          <div class="tags">
-            <span class="tag">Brand identity</span><span class="tag">Social media</span>
-            <span class="tag">Print &amp; events</span><span class="tag">Packaging</span>
-          </div>
-          <span class="folio">02</span>
-        </article>
+        <CoverPage brandCount={N} />
 
         <!-- The turning sheets -->
         {Array.from({ length: leaves }, (_, k) => (

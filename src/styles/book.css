@@ -1,5 +1,9 @@
 /* ---------- Scroll container: one screen of scrolling per spread ---------- */
 .reader { position: relative; height: calc(var(--spreads) * 100vh); }
+/* The nav sits above the reader; pull the reader up under it so the book is centred from the first scroll position */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .reader { margin-top: -76px; }
+}
 .reader-sticky {
   position: sticky; top: 0; height: 100vh;
   display: grid; place-items: center; padding: 80px clamp(1rem, 4vw, 3rem) 2rem;

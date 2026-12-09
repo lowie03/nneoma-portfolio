@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/cover/nneoma-cover.png';
+import { site } from '../../data/site';
+import { scrapbook } from '../../lib/scrapbook';
+
+interface Props { brandCount: number; }
+const { brandCount } = Astro.props;
+
+// Real numbers only, all counted from her actual content
+const stats = [
+  { n: brandCount, label: 'Brand identities' },
+  { n: scrapbook.length, label: 'Social & print designs' },
+  { n: site.clients.length, label: 'Brands worked with' },
+];
+
+const services = [
+  { label: 'Logo design', icon: 'pen' },
+  { label: 'Brand identity', icon: 'layers' },
+  { label: 'Social media', icon: 'phone' },
+  { label: 'Print design', icon: 'print' },
+];
+---
+<article class="page left cover">
+  <!-- Layer 1: studio backdrop · Layer 2: her photo (right half, always sharp)
+       Layer 3: frosted glass panel (left half, behind the text) · Layer 4: text -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="photo">
+    <Image src={portrait} alt={`${site.name}, brand and graphic designer`}
+           widths={[640, 864]} sizes="(max-width: 760px) 80vw, 640px" loading="eager" />
+  </div>
+  <div class="glass" aria-hidden="true"></div>
+
+  <header class="top">
+    <span>Gemflux Creatives</span>
+    <span class="motto">Design. Create. Inspire.</span>
+  </header>
+
+  <!-- Above her head, top right -->
+  <div class="badge">
+    <p class="status"><span class="dot"></span>{site.available}</p>
+    <p class="role">Brand &amp; graphic designer · Abuja</p>
+  </div>
+
+  <!-- Everything else lives on the glass -->
+  <div class="panel">
+    <h1 class="hi">Hi, I'm<br />Nneoma</h1>
+    <span class="rule"></span>
+    <p class="intro">I build brand identities and social content for businesses that want to look the part.</p>
+
+    <dl class="stats">
+      {stats.map((s) => (
+        <div><dt>{s.n}</dt><dd>{s.label}</dd></div>
+      ))}
+    </dl>
+
+    <p class="what">What I do</p>
+    <ul class="services">
+      {services.map((s) => (
+        <li>
+          <span class="tile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {s.icon === 'pen' && <><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="M2 2l7.6 7.6" /><circle cx="11" cy="11" r="2" /></>}
+              {s.icon === 'layers' && <><path d="M12 2l10 5-10 5L2 7l10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></>}
+              {s.icon === 'phone' && <><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M10 18h4" /><path d="M9 7h6M9 10.5h4" /></>}
+              {s.icon === 'print' && <><path d="M6 9V2h12v7" /><rect x="3" y="9" width="18" height="8" rx="1.5" /><path d="M6 14h12v8H6z" /></>}
+            </svg>
+          </span>
+          <span>{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="title">
+    <span class="big">BRANDS</span>
+    <span class="tagline">worth <em>turning the page</em> for.</span>
+  </div>
+
+  <span class="folio">02</span>
+</article>
+
+<style>
+  /* The page is a "container": 1cqw = 1% of the page width,
+     so the whole cover scales as one picture at any screen size. */
+  .cover {
+    container-type: inline-size;
+    padding: 0;
+    color: #fff;
+    background: #2b2230;
+  }
+
+  .backdrop {
+    position: absolute; inset: 0;
+    /* Light mauve-grey glow behind HER (now on the right), fading to Gemflux plum */
+    background:
+      radial-gradient(ellipse 55% 50% at 66% 50%, #b9aeb9 0%, #8a7e8d 45%, transparent 80%),
+      linear-gradient(180deg, #5d5262 0%, #3a2e3f 60%, #22002d 100%);
+  }
+
+  /* The source file is 864x1152 with her small in the lower middle and transparent space around her.
+     .photo is a window onto just her (x 285-627, y 423-1152 of the file, ~0.47 wide:tall) and the
+     image inside is scaled and shifted so only that window shows. Size the window, not the file. */
+  .photo {
+    position: absolute; bottom: 0; left: 73.5%; translate: -50% 0;   /* centre of the right pane (47%-100%) */
+    height: 80%; aspect-ratio: 342 / 729; overflow: hidden;
+    filter: drop-shadow(0 20px 30px rgb(20 0 26 / 0.35));
+  }
+  .photo :global(img) {
+    position: absolute; max-width: none;
+    width: 252.6%; height: 158%;      /* 864/342 and 1152/729 of the window */
+    left: -83.3%; top: -58%;          /* 285/342 and 423/729 */
+  }
+
+  /* Frosted glass on the LEFT. Only the back of her scarf and her shoulder pass under its edge */
+  .glass {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 47%;
+    backdrop-filter: blur(1.6cqw) saturate(1.1);
+    -webkit-backdrop-filter: blur(1.6cqw) saturate(1.1);
+    background: linear-gradient(180deg, rgb(34 0 45 / 0.30), rgb(34 0 45 / 0.55));
+    border-right: 1px solid rgb(255 255 255 / 0.18);
+  }
+
+  .top, .badge, .panel, .title { position: absolute; z-index: 2; }
+
+  .top {
+    top: 5cqw; left: 6cqw; right: 6cqw;
+    display: flex; justify-content: space-between;
+    font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.8);
+  }
+
+  /* Top right, above her head */
+  .badge { top: 11cqw; right: 6cqw; text-align: right; }
+  .status { display: inline-flex; align-items: center; gap: 1.5cqw; font-size: max(0.65rem, 2.1cqw); color: rgb(255 255 255 / 0.9); }
+  .dot { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 0 0.8cqw rgb(95 211 111 / 0.2); }
+  .role { margin-top: 1cqw; font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+
+  /* The glass panel column */
+  .panel { top: 14cqw; left: 6cqw; width: 36cqw; }
+  .hi { font-family: var(--sans); font-weight: 800; font-size: 6.4cqw; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; }
+  .rule { display: block; width: 7cqw; height: 2px; background: #fff; margin: 2.8cqw 0; }
+  .intro { font-size: max(0.7rem, 2.3cqw); line-height: 1.45; color: rgb(255 255 255 / 0.85); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-top: 5cqw; padding-top: 3cqw; border-top: 1px solid rgb(255 255 255 / 0.18); }
+  .stats dt { font-family: var(--sans); font-weight: 300; font-size: 6cqw; line-height: 1; }
+  .stats dd { font-size: max(0.55rem, 1.6cqw); line-height: 1.3; color: rgb(255 255 255 / 0.75); margin-top: 1cqw; }
+
+  .what { font-family: var(--sans); font-weight: 700; font-size: 2.2cqw; letter-spacing: 0.1em; text-transform: uppercase; margin: 6cqw 0 2.2cqw; }
+  .services { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; }
+  .services li { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; text-align: center; font-size: max(0.5rem, 1.5cqw); line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.85); }
+  .tile {
+    width: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.4cqw;
+    background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .tile svg { width: 52%; fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Big title across the bottom */
+  .title { left: 0; right: 0; bottom: 6cqw; text-align: center; }
+  .big {
+    display: block; font-family: var(--sans); font-weight: 900; font-size: 16cqw; line-height: 0.85;
+    letter-spacing: 0.04em; text-shadow: 0 1cqw 3cqw rgb(20 0 26 / 0.35);
+  }
+  .tagline { display: block; font-family: var(--serif); font-size: max(1.15rem, 5.4cqw); margin-top: 1.5cqw; }
+  .tagline em { color: #e2c9ec; }     /* light plum: dark plum disappears on a dark page */
+
+  .folio { color: rgb(255 255 255 / 0.5); z-index: 2; }
+
+  /* Phones: taller page so the minimum text sizes still fit */
+  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+    .cover { aspect-ratio: 0.6; min-height: 0 !important; padding: 0 !important; }
+    .photo { height: 62%; left: 76%; }   /* centre of the right pane (52%-100%) */
+    .glass { width: 52%; }
+    .panel { width: 42cqw; }
+    .hi { font-size: 7.5cqw; }
+    .stats dt { font-size: 7cqw; }
+    .services { gap: 1.4cqw; }
+    .services li { font-size: 0.45rem; letter-spacing: 0.02em; }
+    .badge { top: 30cqw; right: 5cqw; width: 38cqw; }
+    .status { align-items: flex-start; line-height: 1.35; }
+    .dot { flex: none; margin-top: 0.3em; }
+    .role { display: none; }
+    .motto { display: none; }
+  }
+</style>
