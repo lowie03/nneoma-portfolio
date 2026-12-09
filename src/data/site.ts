@@ -65,7 +65,7 @@ export const site = {
         ] },
     ],
     education: [
-      { role: 'B.Sc. Computer Science', org: 'University name', period: 'Years' },
+      { role: 'B.Sc. Computer Science', org: 'Veritas University Bwari', period: '2022-2026' },
     ],
     skills: ['Brand identity', 'Logo design', 'Social media design', 'Print design', 'Mockups', 'Adobe Illustrator', 'Adobe Photoshop'],
   },
