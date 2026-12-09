@@ -1,25 +1,25 @@
 .reader { position: relative; height: calc(var(--spreads) * 100vh); }
-/* Pulls the reader up under the nav so the book is centred at the first scroll position. */
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .reader { margin-top: -76px; }
-}
 .reader-sticky {
   position: sticky; top: 0; height: 100vh;
-  display: grid; place-items: center; padding: 80px clamp(1rem, 4vw, 3rem) 2rem;
+  display: grid; place-items: center; padding: 76px clamp(1rem, 4vw, 3rem) 28px;
 }
 
 .book {
   position: relative;
-  width: min(1100px, 100%, calc((100vh - 150px) * 1.55));
+  width: min(1100px, 100%, calc((100vh - 112px) * 1.55));
   aspect-ratio: 1.55;
   perspective: 2600px;
+  container-type: inline-size;
 }
 
+/* Every page is designed at a 16px base when the book is 1100px wide (16 / 1100 * 100 = 1.4545cqw);
+   sizes inside pages use em so they scale with the book. */
 .page {
   position: absolute; top: 0; width: 50%; height: 100%;
   display: flex; flex-direction: column; overflow: hidden;
   isolation: isolate;
-  padding: clamp(1.25rem, 3vw, 2.75rem);
+  font-size: 1.4545cqw;
+  padding: 2.75em;
   background: var(--paper-page);
   box-shadow: 0 30px 50px -35px rgb(34 0 45 / 0.35);
 }
@@ -43,48 +43,48 @@
 }
 
 .ribbon {
-  position: absolute; left: 50%; bottom: -28px; z-index: 0; width: 14px; height: 40px; translate: -50% 0;
+  position: absolute; left: 50%; bottom: -1.6cqw; z-index: 0; width: 1.27cqw; height: 3.6cqw; translate: -50% 0;
   background: var(--plum); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }
 
-.page-head { display: flex; justify-content: space-between; gap: 1rem; }
-.folio { position: absolute; bottom: 1rem; font-family: var(--serif); font-style: italic; color: var(--ink-faint); }
-.left .folio { left: 1.5rem; }
-.right .folio { right: 1.5rem; }
+.page .label { font-size: 0.72em; }
+.page .btn   { font-size: 0.85em; padding: 0.76em 1.3em; }
+.page .tag   { font-size: 0.85em; padding: 0.45em 1.05em; }
+
+.page-head { display: flex; justify-content: space-between; gap: 1em; }
+.folio { position: absolute; bottom: 1em; font-family: var(--serif); font-style: italic; color: var(--ink-faint); }
+.left .folio { left: 1.5em; }
+.right .folio { right: 1.5em; }
 .pill {
-  display: inline-block; align-self: flex-start; padding: 0.2rem 0.65rem; border-radius: 999px;
-  background: var(--plum); color: #fff; font-size: 0.7rem; letter-spacing: 0.04em;
+  display: inline-block; align-self: flex-start; padding: 0.2em 0.65em; border-radius: 999px;
+  background: var(--plum); color: #fff; font-size: 0.7em; letter-spacing: 0.04em;
 }
 .muted { color: var(--ink-soft); line-height: 1.55; }
+.intro { margin-top: 1.25em; max-width: 36ch; }
 
-.status { margin-top: 1.25rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; align-items: center; gap: 0.5rem; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #3bb54a; }
-.hero { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1; margin-top: auto; }
-.intro { margin-top: 1.25rem; max-width: 36ch; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
-
-.contents { list-style: none; padding: 0; margin: 1.25rem 0; }
-.contents a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.3rem 0; }
-.contents .serif { font-size: 1.15rem; }
+.contents { list-style: none; padding: 0; margin: 1.25em 0; }
+.contents a { display: flex; align-items: baseline; gap: 0.75em; padding: 0.3em 0; }
+.contents .serif { font-size: 1.15em; }
 .contents a:hover .serif { color: var(--plum-text); font-style: italic; }
 .leader { flex: 1; border-bottom: 1px dotted var(--ink-faint); }
 .pg { font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
+.contents-note { margin: auto 0 1.5em; max-width: 34ch; }
 
-.chapter-title { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; margin: 0.9rem 0 0.9rem; }
-.meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; font-size: 0.8rem; }
-.meta dt { color: var(--ink-faint); margin-bottom: 0.2rem; }
-.swatches { display: flex; gap: 0.4rem; margin-top: auto; }
-.swatches span { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.08); }
-.more { margin: 1rem 0 1.25rem; font-size: 0.85rem; font-weight: 500; }
+.chapter-title { font-size: 2.4em; line-height: 1.08; margin: 0.4em 0; }
+.meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; margin: 1.5em 0; font-size: 0.8em; }
+.meta dt { color: var(--ink-faint); margin-bottom: 0.2em; }
+.swatches { display: flex; gap: 0.4em; margin-top: auto; }
+.swatches span { width: 1.75em; height: 1.75em; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.08); }
+.more { margin: 1em 0 1.25em; font-size: 0.85em; font-weight: 500; }
 .more:hover { color: var(--plum-text); }
 
-.page figure { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 1rem; }
+.page figure { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 1em; }
 .page figure a { flex: 1; min-height: 0; }
 .page figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
-.page figcaption { margin: 0.6rem 0 1.5rem; font-size: 0.8rem; color: var(--ink-soft); }
+.page figcaption { margin: 0.6em 0 1.5em; font-size: 0.8em; color: var(--ink-soft); }
 
-.closing-title { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.02; margin-top: auto; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 2rem; }
+.closing-title { font-size: 3.2em; line-height: 1.04; margin-top: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6em; margin: 1.5em 0 2em; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--paper-edge); }
 
 .rail {
@@ -96,16 +96,30 @@
 .rail a.active::after { content: ' ——'; }
 @media (max-width: 1300px) { .rail { display: none; } }
 
-@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+/* Flip mode: tuck the reader under the sticky nav so the book is centred at the first scroll position. */
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .reader { margin-top: -76px; }
+}
+
+/* Stack mode: phones, portrait tablets, short windows and reduced motion. */
+@media (max-width: 899px), (max-height: 599px), (prefers-reduced-motion: reduce) {
   .reader { height: auto !important; }
   .reader-sticky { position: static; height: auto; display: block; padding: 1rem; }
-  .book { width: 100%; aspect-ratio: auto; display: flex; flex-direction: column; gap: 1rem; perspective: none; }
+  .book {
+    width: 100%; max-width: 620px; margin: 0 auto;
+    aspect-ratio: auto; display: flex; flex-direction: column; gap: 1rem;
+    perspective: none; container-type: normal;
+  }
   .leaf { display: contents; }
   .page, .leaf .page {
-    position: relative; inset: auto; width: 100%; height: auto; min-height: 0; padding-bottom: 2.5rem;
+    position: relative; inset: auto; width: 100%; height: auto; min-height: 0;
+    font-size: 1rem; padding: clamp(1.25rem, 5vw, 2.25rem); padding-bottom: 2.75rem;
     transform: none !important; border-radius: 6px; background: var(--paper-page);
   }
   .leaf .page::after, .ribbon { display: none; }
+  .turn-hint { display: none; }
+  .chapter-title { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+  .closing-title { font-size: clamp(2.1rem, 8vw, 2.8rem); }
   .page figure img { aspect-ratio: 4 / 3; height: auto; }
-  .hero, .closing-title, .swatches, .page figure, .contents + p, .chapter-title[style] { margin-top: 1.5rem !important; }
+  .closing-title, .swatches, .page figure, .contents-note { margin-top: 1.5em !important; }
 }

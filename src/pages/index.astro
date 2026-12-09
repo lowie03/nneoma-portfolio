@@ -27,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <article class="page right front">
               {k === 0 ? (
                 <>
-                  <div class="page-head label"><span>Contents</span><span>Scroll to turn ↓</span></div>
+                  <div class="page-head label"><span>Contents</span><span class="turn-hint">Scroll to turn ↓</span></div>
                   <ol class="contents">
                     {projects.map((p, i) => (
                       <li><a href={`/work/${p.id}`}>
@@ -37,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     ))}
                     <li><a href="/work"><span class="serif">The Scrapbook</span><span class="leader"></span><span class="pg">p. {pad(4 + N * 2)}</span></a></li>
                   </ol>
-                  <p class="muted" style="margin-top:auto;margin-bottom:1.5rem;max-width:34ch">
+                  <p class="muted contents-note">
                     Each chapter is one brand: the logo, the colours and everything it ended up printed on.
                   </p>
                   <span class="folio">03</span>
@@ -77,7 +77,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   const reader = document.querySelector<HTMLElement>('[data-reader]')!;
   const leaves = [...document.querySelectorAll<HTMLElement>('[data-leaf]')];
   const railLinks = [...document.querySelectorAll<HTMLElement>('[data-goto]')];
-  const flipMode = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  const flipMode = matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
 
   const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
   const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);

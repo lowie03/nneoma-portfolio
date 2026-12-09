@@ -94,7 +94,9 @@ const [first, ...rest] = site.shortName.split(' ');
   .mobile small { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-faint); width: 1.5rem; }
   .mobile .foot { margin-top: auto; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) { .clock { display: none; } }
+
+  @media (max-width: 899px) {
     .nav { grid-template-columns: 1fr auto; }
     .desktop, .clock { display: none; }
     .talk { display: none; }

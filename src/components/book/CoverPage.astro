@@ -76,8 +76,10 @@ const services = [
 </article>
 
 <style>
-  /* Container: 1cqw = 1% of the page width, so the cover scales as one picture. */
+  /* Container: 1cqw = 1% of the page width. --floor adds minimum text sizes in stack mode only. */
   .cover {
+    --floor: 0;
+    isolation: isolate;
     container-type: inline-size;
     padding: 0;
     color: #fff;
@@ -116,56 +118,100 @@ const services = [
   .top {
     top: 5cqw; left: 6cqw; right: 6cqw;
     display: flex; justify-content: space-between;
-    font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.8);
+    font-size: max(calc(var(--floor) * 0.6rem), 2.1cqw); letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.8);
   }
 
   .badge { top: 11cqw; right: 6cqw; text-align: right; }
-  .status { display: inline-flex; align-items: center; gap: 1.5cqw; font-size: max(0.65rem, 2.1cqw); color: rgb(255 255 255 / 0.9); }
+  .status { display: inline-flex; align-items: center; gap: 1.5cqw; font-size: max(calc(var(--floor) * 0.65rem), 2.5cqw); color: rgb(255 255 255 / 0.9); }
   .dot { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 0 0.8cqw rgb(95 211 111 / 0.2); }
-  .role { margin-top: 1cqw; font-size: max(0.6rem, 1.9cqw); letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+  .role { margin-top: 1cqw; font-size: max(calc(var(--floor) * 0.6rem), 2.1cqw); letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
 
   .panel { top: 14cqw; left: 6cqw; width: 36cqw; }
   .hi { font-family: var(--sans); font-weight: 800; font-size: 6.4cqw; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase; }
   .rule { display: block; width: 7cqw; height: 2px; background: #fff; margin: 2.8cqw 0; }
-  .intro { font-size: max(0.7rem, 2.3cqw); line-height: 1.45; color: rgb(255 255 255 / 0.85); }
+  .intro { font-size: max(calc(var(--floor) * 0.7rem), 2.6cqw); line-height: 1.45; color: rgb(255 255 255 / 0.85); }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-top: 5cqw; padding-top: 3cqw; border-top: 1px solid rgb(255 255 255 / 0.18); }
   .stats dt { font-family: var(--sans); font-weight: 300; font-size: 6cqw; line-height: 1; }
-  .stats dd { font-size: max(0.55rem, 1.6cqw); line-height: 1.3; color: rgb(255 255 255 / 0.75); margin-top: 1cqw; }
+  .stats dd { font-size: max(calc(var(--floor) * 0.6rem), 2.1cqw); line-height: 1.3; color: rgb(255 255 255 / 0.75); margin-top: 1cqw; }
 
-  .what { font-family: var(--sans); font-weight: 700; font-size: 2.2cqw; letter-spacing: 0.1em; text-transform: uppercase; margin: 6cqw 0 2.2cqw; }
-  .services { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; }
-  .services li { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; text-align: center; font-size: max(0.5rem, 1.5cqw); line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.85); }
+  .what { font-family: var(--sans); font-weight: 700; font-size: max(calc(var(--floor) * 0.6rem), 2.4cqw); letter-spacing: 0.1em; text-transform: uppercase; margin: 6cqw 0 2.2cqw; }
+  .services { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw 2.4cqw; }
+  .services li { display: flex; align-items: center; gap: 1.8cqw; font-size: max(calc(var(--floor) * 0.62rem), 2.15cqw); line-height: 1.2; color: rgb(255 255 255 / 0.9); }
   .tile {
-    width: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.4cqw;
+    flex: none; width: 6.5cqw; aspect-ratio: 1; display: grid; place-items: center; border-radius: 1.4cqw;
     background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
   }
-  .tile svg { width: 52%; fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .tile svg { width: 56%; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
   .title { left: 0; right: 0; bottom: 6cqw; text-align: center; }
   .big {
     display: block; font-family: var(--sans); font-weight: 900; font-size: 16cqw; line-height: 0.85;
     letter-spacing: 0.04em; text-shadow: 0 1cqw 3cqw rgb(20 0 26 / 0.35);
   }
-  .tagline { display: block; font-family: var(--serif); font-size: max(1.15rem, 5.4cqw); margin-top: 1.5cqw; }
+  .tagline { display: block; font-family: var(--serif); font-size: max(calc(var(--floor) * 1.15rem), 5.4cqw); margin-top: 1.5cqw; }
   .tagline em { color: #e2c9ec; }
 
   .folio { color: rgb(255 255 255 / 0.5); z-index: 2; }
 
-  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
-    .cover { aspect-ratio: 0.6; min-height: 0 !important; padding: 0 !important; }
-    .photo { height: 62%; left: 76%; }
-    .glass { width: 52%; }
-    .panel { width: 42cqw; }
-    .hi { font-size: 7.5cqw; }
-    .stats dt { font-size: 7cqw; }
-    .services { gap: 1.4cqw; }
-    .services li { font-size: 0.45rem; letter-spacing: 0.02em; }
-    .badge { top: 30cqw; right: 5cqw; width: 38cqw; }
-    .status { align-items: flex-start; line-height: 1.35; }
-    .dot { flex: none; margin-top: 0.3em; }
-    .role { display: none; }
+  @media (max-width: 899px), (max-height: 599px), (prefers-reduced-motion: reduce) {
+    .cover {
+      display: flex !important; flex-direction: column;
+      aspect-ratio: auto; min-height: 0 !important; height: auto !important;
+      padding: 1.5rem 1.4rem 0 !important; font-size: 1rem;
+    }
+    .glass { display: none; }
+    .backdrop {
+      background:
+        radial-gradient(ellipse 70% 40% at 50% 78%, #b9aeb9 0%, #8a7e8d 45%, transparent 80%),
+        linear-gradient(180deg, #3a2e3f 0%, #4a3e50 55%, #22002d 100%);
+    }
+
+    .top, .badge, .panel, .title, .photo { position: relative; inset: auto; translate: none; }
+
+    .top { font-size: 0.65rem; flex-wrap: wrap; gap: 0.4rem 1rem; }
     .motto { display: none; }
+
+    .badge { order: 1; margin-top: 1.25rem; text-align: left; }
+    .status { font-size: 0.8rem; gap: 0.5rem; align-items: flex-start; line-height: 1.35; }
+    .dot { flex: none; width: 0.55rem; height: 0.55rem; margin-top: 0.3em; box-shadow: 0 0 0 0.25rem rgb(95 211 111 / 0.2); }
+    .role { display: none; }
+
+    .panel { order: 2; width: auto; margin-top: 1.25rem; }
+    .hi { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+    .rule { width: 2.25rem; margin: 1rem 0; }
+    .intro { font-size: 0.95rem; max-width: 34ch; }
+
+    .stats { gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; }
+    .stats dt { font-size: 2rem; }
+    .stats dd { font-size: 0.72rem; margin-top: 0.3rem; }
+
+    .what { font-size: 0.72rem; margin: 1.6rem 0 0.8rem; }
+    .services { grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; }
+    .services li { font-size: 0.85rem; gap: 0.6rem; }
+    .tile { width: 2.4rem; border-radius: 0.5rem; }
+
+    .photo {
+      order: 3; align-self: center;
+      height: clamp(18rem, 95vw, 30rem); max-width: 100%;
+      margin-top: 1.5rem;
+    }
+    .title {
+      order: 4; margin: -7.5rem -1.4rem 0; padding: 0 1rem 2.5rem;
+      background: linear-gradient(180deg, transparent, rgb(34 0 45 / 0.85) 55%);
+    }
+    .big { font-size: min(17cqw, 6rem); }
+    .tagline { font-size: clamp(1.1rem, 5.5vw, 1.6rem); margin-top: 0.35rem; }
+
+    .folio { bottom: 0.8rem; }
+  }
+
+  /* Container queries react to the cover's own width. */
+  @media (max-width: 899px), (max-height: 599px), (prefers-reduced-motion: reduce) {
+    @container (max-width: 270px) { .services { grid-template-columns: 1fr; } }
+    @container (min-width: 520px) {
+      .services { grid-template-columns: repeat(4, auto); justify-content: start; }
+    }
   }
 </style>
