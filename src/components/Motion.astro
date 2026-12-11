@@ -1,0 +1,99 @@
+---
+import { describe } from '../lib/scrapbook';
+
+const files = import.meta.glob<string>('/src/assets/motion/*.{mp4,webm,MP4,WEBM}', {
+  eager: true, query: '?url', import: 'default',
+});
+const pieces = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([path, src]) => ({ src, ...describe(path) }));
+---
+{pieces.length > 0 && (
+  <section class="motion" aria-labelledby="motion-title">
+    <div class="head">
+      <p class="label">Interlude · Motion</p>
+      <h2 id="motion-title" class="serif">Design, <em>in motion.</em></h2>
+    </div>
+
+    <div class:list={['reel', { single: pieces.length === 1 }]}>
+      {pieces.map((m) => (
+        <figure class="piece">
+          <div class="frame">
+            <video data-src={`${m.src}#t=0.1`} muted loop playsinline preload="none"
+                   aria-label={m.client ? `${m.client}, ${m.caption}, animated` : 'Motion design by Nneoma Anyanwu'}></video>
+            <button class="toggle" aria-label="Pause animation" data-state="playing">
+              <span class="i-pause" aria-hidden="true">❚❚</span><span class="i-play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          {m.client && (
+            <figcaption>
+              <b>{m.client}</b><span>{m.caption}</span><span class="tag-m">Motion</span>
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames = document.querySelectorAll<HTMLElement>('.motion .frame');
+
+  frames.forEach((frame) => {
+    const v = frame.querySelector('video')!;
+    const btn = frame.querySelector<HTMLButtonElement>('.toggle')!;
+    let userPaused = calm;
+
+    const show = (playing: boolean) => {
+      btn.dataset.state = playing ? 'playing' : 'paused';
+      btn.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+    };
+    show(!userPaused);
+
+    btn.addEventListener('click', () => {
+      userPaused = !v.paused;
+      if (userPaused) v.pause(); else v.play().catch(() => {});
+      show(!userPaused);
+    });
+
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.dataset.src!;
+        if (!userPaused) v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    }, { rootMargin: '200px' }).observe(v);
+  });
+</script>
+
+<style>
+  .motion { margin-top: 6rem; }
+  .head { margin-bottom: 2rem; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin-top: 0.75rem; }
+
+  .reel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; }
+  .reel.single { grid-template-columns: 1fr; }
+  .reel.single .piece { max-width: calc(75vh * 16 / 9); }
+
+  .frame {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
+    background: var(--plum);
+    box-shadow: 0 30px 60px -35px rgb(34 0 45 / 0.45);
+  }
+  .frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .toggle {
+    position: absolute; right: 0.9rem; bottom: 0.9rem; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.35); background: rgb(20 4 26 / 0.55); color: #fff;
+    font-size: 0.7rem; letter-spacing: -0.1em; cursor: pointer; backdrop-filter: blur(6px);
+    display: grid; place-items: center; transition: background 0.2s;
+  }
+  .toggle:hover { background: var(--plum); }
+  .toggle[data-state='playing'] .i-play, .toggle[data-state='paused'] .i-pause { display: none; }
+
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--ink-soft); }
+  figcaption b { color: var(--ink); font-weight: 500; }
+  .tag-m { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--plum); color: #fff; font-size: 0.7rem; }
+</style>
